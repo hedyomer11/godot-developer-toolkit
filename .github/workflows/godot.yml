@@ -1,0 +1,17 @@
+name: Godot engine smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Godot 4.4.1
+        run: |
+          curl -fL --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+      - name: Test performance monitor
+        run: |
+          cp examples/performance_monitor.gd tests/godot/performance_monitor.gd
+          /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path tests/godot --script smoke.gd
