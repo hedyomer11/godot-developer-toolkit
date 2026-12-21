@@ -1,5 +1,7 @@
 # Godot Developer Toolkit
 
+[![Python tests](https://github.com/hedyomer11/godot-developer-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/hedyomer11/godot-developer-toolkit/actions/workflows/tests.yml)
+
 An early-stage collection of dependency-free Python utilities for Godot developers. Requires Python 3.9 or newer.
 
 ## Features
